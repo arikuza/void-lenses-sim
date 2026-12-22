@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линзы Пустоты: симулятор мира</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7L4 23V9z' fill='%230b1228' stroke='%23f2c14e' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" role="application" aria-label="Карта мира. Стрелки двигают карту, плюс и минус меняют масштаб, ноль показывает весь мир."></canvas>
+<div id="app">
+  <header id="top"></header>
+  <aside id="left" aria-label="Управление миром"></aside>
+  <main id="stage">
+    <div id="layers" role="radiogroup" aria-label="Слой карты"></div>
+    <div id="zoom"></div>
+    <div id="hint" hidden></div>
+    <div id="legend" aria-label="Обозначения"></div>
+  </main>
+  <aside id="right" aria-label="Выбранная земля"></aside>
+  <section id="bottom" aria-label="Хроника и графики"></section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Для симулятора нужен JavaScript.</noscript>
+<script src="src/hex.js"></script>
+<script src="src/invasions.js"></script>
+<script src="src/bots.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/scenarios.js"></script>
+<script src="src/ui/map.js"></script>
+<script src="src/ui/panels.js"></script>
+<script src="src/ui/main.js"></script>
+</body>
+</html>
