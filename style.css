@@ -139,3 +139,9 @@ input[type=checkbox] { accent-color: var(--gold); width: 16px; height: 16px; mar
   #layers { right: 10px; overflow-x: auto; } #zoom { top: 46px; } #legend { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+/* Link to the other page. The title gives way to it in narrow windows. */
+.page-link { color: var(--text); text-decoration: none; background: var(--panel-2); border: 1px solid #3a477a; border-radius: 5px; padding: 4px 11px; line-height: 18px; white-space: nowrap; }
+.page-link:hover { background: #1f2a52; border-color: #5a69a4; }
+#top .page-link { order: 1; }
+@media (max-width: 1360px) { #top h1 { display: none; } }

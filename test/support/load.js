@@ -1,5 +1,6 @@
 // Loads the classic scripts in the same order as the page does.
 for (const name of ['hex', 'invasions', 'bots', 'engine', 'scenarios']) require(`../../src/${name}.js`);
+for (const name of ['rules', 'ai', 'engine']) require(`../../src/battle/${name}.js`);
 const VS = globalThis.VoidSim;
 
 const living = (w) => Object.values(w.hexes).filter((h) => h.status !== 'ruins');
@@ -43,4 +44,18 @@ function assertSound(w) {
     if (v && typeof v === 'object') for (const k in v) walk(v[k], `${path}.${k}`);
   })(w, 'world');
 }
-module.exports = { VS, living, run, clone, median, stdDev, SEEDS, quiet, must, open, line, assertSound };
+// Battle test bench: an empty floor, hero h1 and one or more void units, no bot plans.
+// units: [{ team, kind, key, facing, ...overrides }]; tiles: { key: 'wall' | 'cover' }.
+function arena({ hero = {}, foes = [{}], tiles = {} } = {}) {
+  const B = VS.battle;
+  const plain = { weapon: 'blade', skill: 'red', damage: 'red', jacket: 'red' };
+  const b = B.create({ scenario: 'duel', seed: 1, loadout: plain, enemyLoadout: plain });
+  b.tiles = Object.fromEntries(Object.keys(b.tiles).map((k) => [k, tiles[k] ?? 'floor']));
+  const [h, base] = b.units;
+  Object.assign(h, { key: '4,4', facing: 0, plan: [] }, hero);
+  b.units = [h, ...foes.map((f, i) => ({ ...clone(base), id: `v${i + 1}`, name: `Враг ${i + 1}`, key: '5,4', facing: 3, plan: [], ...f }))];
+  b.stats = {};
+  return b;
+}
+
+module.exports = { arena, VS, living, run, clone, median, stdDev, SEEDS, quiet, must, open, line, assertSound };
